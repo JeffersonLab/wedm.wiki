@@ -1,3 +1,12 @@
+- [Graphics](#graphics)
+    - [Line / Path](#line--path)
+    - [Rectangle](#rectangle)
+    - [Circle](#circle)
+    - [Arc](#arc)
+    - [Text](#text)
+- [Monitors](#monitors)
+- [Controls](#controls)
+
 # Graphics
 ## Line / Path
 ![Line](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Line.png?raw=true "Line")
