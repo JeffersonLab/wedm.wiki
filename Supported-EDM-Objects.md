@@ -32,5 +32,16 @@
 ![Text](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Text.png?raw=true "Text")
 
 # Monitors
+## Dynamic Text
+![Dynamic Text](https://github.com/JeffersonLab/wedm/blob/master/doc/img/DynamicText.png?raw=true "Dynamic Text")
+
+## Byte
+![Byte](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Byte.png?raw=true "Byte")
+
+## Bar Meter
+![Bar Meter](https://github.com/JeffersonLab/wedm/blob/master/doc/img/BarMeter.png?raw=true "Bar Meter")
+
+## Dynamic Symbol
+![Dynamic Symbol](https://github.com/JeffersonLab/wedm/blob/master/doc/img/DynamicSymbol.png?raw=true "Dynamic Symbol")
 
 # Controls
