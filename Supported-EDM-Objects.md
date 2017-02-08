@@ -1,14 +1,19 @@
-# Lines / Paths
+# Graphics
+## Line / Path
 ![Line](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Line.png?raw=true "Line")
 
-# Rectangle
+## Rectangle
 ![Rectangle](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Rectangle.png?raw=true "Rectangle")
 
-# Circle / Ellipse
+## Circle / Ellipse
 ![Circle](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Circle.png?raw=true "Circle")
 
-# Arc
+## Arc
 ![Arc](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Arc.png?raw=true "Arc")
 
-# Text
+## Text
 ![Text](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Text.png?raw=true "Text")
+
+# Monitors
+
+# Controls
