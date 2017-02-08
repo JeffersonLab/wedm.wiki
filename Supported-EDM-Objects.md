@@ -49,5 +49,11 @@
 ## Button
 ![Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Button.png?raw=true "Button")
 
+## Message Button
+![Message Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/MessageButton.png?raw=true "Message Button")
+
 ## Choice Button
 ![Choice Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/ChoiceButton.png?raw=true "Choice Button")
+
+## Related Display
+![Related Display](https://github.com/JeffersonLab/wedm/blob/master/doc/img/RelatedDisplay.png?raw=true "Related Display")
