@@ -5,7 +5,15 @@
     - [Arc](#arc)
     - [Text](#text)
 - [Monitors](#monitors)
+    - [Dynamic Text](#dynamic-text)
+    - [Byte](#byte)
+    - [Bar Meter](#bar-meter)
+    - [Dynamic Symbol](#dynamic-symbol)
 - [Controls](#controls)
+    - [Button](#button)
+    - [Message Button](#message-button)
+    - [Choice Button](#choice-button)
+    - [Related Display](#related-display)
 
 # Graphics
 ## Line / Path
