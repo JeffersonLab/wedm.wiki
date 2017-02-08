@@ -45,3 +45,9 @@
 ![Dynamic Symbol](https://github.com/JeffersonLab/wedm/blob/master/doc/img/DynamicSymbol.png?raw=true "Dynamic Symbol")
 
 # Controls
+
+## Button
+![Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Button.png?raw=true "Button")
+
+## Choice Button
+![Choice Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/ChoiceButton.png?raw=true "Choice Button")
