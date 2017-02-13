@@ -1,5 +1,5 @@
 # Message Size Limit
-There can be a limit to the size of a single websocket message.  In Tomcat the maximum message size is 8K.  If you hit this limit you may get an error in the browser console that reads:
+There can be a limit to the size of a single websocket message.  In Tomcat the default maximum message size is 8192 bytes.  If you hit this limit you may get an error in the browser console that reads:
 
 >The decoded text message was too big for the output buffer and the endpoint does not support partial messages
 
