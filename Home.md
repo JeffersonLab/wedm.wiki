@@ -1,1 +1,1 @@
-Welcome to the wedm wiki!
+[Supported EDM Objects](Supported-EDM-Objects)
