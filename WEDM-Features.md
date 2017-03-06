@@ -6,6 +6,7 @@
 1. CALC PV Expressions
 1. Widget Stacking
 1. Widget Grouping
+1. Color Rules (Color File)
 
 # Unsupported EDM Features
 1. Writing to EPICS PVs -  The goal of wedm is to provide easy access to view screens from offsite or from a phone (presumably custom sized EDM screens).  However, controlling the machine remotely isn't a goal.  There are a few control widgets which can be rendered, but no actions can be executed.
