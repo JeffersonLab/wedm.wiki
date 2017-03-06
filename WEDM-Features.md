@@ -3,7 +3,7 @@
 1. Color PVs
 1. Alarm PVs
 1. Control/Indicator PV Readbacks
-1. CALC PV Expressions
+1. CALC PV Expressions (Inline Only)
 1. Widget Stacking
 1. Widget Grouping
 1. Color Rules (Color File)
@@ -13,3 +13,4 @@
 1. Macros (Screen Parameters) - Just haven't gotten around to it yet
 1. Local Variables - Just haven't gotten around to it yet
 1. A handful of widgets - Just haven't gotten around to it yet
+1. File-Cached CALC expressions - Just haven't gotten around to it yet
