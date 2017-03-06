@@ -13,4 +13,4 @@
 1. Macros (Screen Parameters) - Just haven't gotten around to it yet
 1. Local Variables - Just haven't gotten around to it yet
 1. A handful of widgets - Just haven't gotten around to it yet
-1. File-Cached CALC expressions - Just haven't gotten around to it yet
+1. File-Defined CALC expressions - Just haven't gotten around to it yet
