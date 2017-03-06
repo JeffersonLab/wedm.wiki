@@ -1,1 +1,1 @@
-[Supported EDM Objects](Supported-EDM-Objects)
+[WEDM Objects](WEDM-Objects)
