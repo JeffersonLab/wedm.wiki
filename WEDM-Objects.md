@@ -49,7 +49,7 @@
 ## Button
 ![Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Button.png?raw=true "Button")
 
-## Message Button
+## Text Control
 ![Text Control](https://github.com/JeffersonLab/wedm/blob/master/doc/img/TextControl.png?raw=true "Text Control")
 
 ## Choice Button
