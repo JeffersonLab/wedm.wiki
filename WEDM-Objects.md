@@ -11,7 +11,7 @@
     - [Dynamic Symbol](#dynamic-symbol)
 - [Controls](#controls)
     - [Button](#button)
-    - [Message Button](#message-button)
+    - [Text Control](#text-control)
     - [Choice Button](#choice-button)
     - [Related Display](#related-display)
 
@@ -50,7 +50,7 @@
 ![Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Button.png?raw=true "Button")
 
 ## Message Button
-![Message Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/MessageButton.png?raw=true "Message Button")
+![Text Control](https://github.com/JeffersonLab/wedm/blob/master/doc/img/TextControl.png?raw=true "Text Control")
 
 ## Choice Button
 ![Choice Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/ChoiceButton.png?raw=true "Choice Button")
