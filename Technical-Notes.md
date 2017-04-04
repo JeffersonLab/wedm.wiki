@@ -1,5 +1,6 @@
 - [Fonts](#fonts)
 - [Mouse Events](#mouse-events)
+- [Invisible Elements](#invisible-elements)
 - [Stacking Order](#stacking-order)
 - [CALC Expressions](#calc-expressions)
 - [Color Rules](#color-rules)
@@ -9,6 +10,9 @@ Fonts are platform dependent.  This creates challenges with providing properly s
 
 # Mouse Events
 The EDM mouse event model differs from the model in web browsers.  In EDM mouse events are propagated to all elements in a stack of elements at a given point.  In JavaScript mouse event handling depends on how the element is positioned and only the top most absolutely positioned element receives mouse events; events are only propagated up a direct hierarchy to parent elements (or down to child elements depending on bubble vs capture setting) if their position is static (default / normal document flow).  To overcome this wedm top most element event handlers must search for elements underneath and manually propagate mouse events to these other elements.  EDM screen designers at JLab like to stack buttons on each other so that what appears like clicking one button is actually clicking multiple.  Also, stacking Related Displays with the "invisible" attribute is also common such that clicking on a shape results in a new screen or screen menu.
+
+# Invisible Elements
+There are many ways to make elements invisible in HTML / SVG.  However, in EDM invisible elements still respond to mouse events.  This means we cannot use style rules such as "display: none" or "visibility: hidden".  Instead we must set the border, background, and foreground color to fully transparent.
 
 # Stacking Order
 In both EDM and HTML / SVG the order the element appears in the document from top to bottom determines the stack order.  However, EDM will move an element to the top of the stack each time it redraws an element.  This includes drawing the outline around a Related Display element on hover or each time a PV update results in a new background, border, or other graphical change.  This always draw on top behavior remains an outstanding difference, but is addressed partially for related displays: all invisible related displays are forcibly moved to be the top-most element by setting their z-index manually - resulting in hover outline boxes generally matching what EDM does.
