@@ -4,6 +4,7 @@
     - [Circle](#circle)
     - [Arc](#arc)
     - [Text](#text)
+    - [Embedded](#embedded)
 - [Monitors](#monitors)
     - [Dynamic Text](#dynamic-text)
     - [Byte](#byte)
@@ -30,6 +31,9 @@
 
 ## Text
 ![Text](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Text.png?raw=true "Text")
+
+## Embedded
+![Embedded](https://github.com/JeffersonLab/wedm/blob/master/doc/img/Embedded.png?raw=true "Embedded")
 
 # Monitors
 ## Dynamic Text
