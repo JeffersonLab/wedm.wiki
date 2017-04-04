@@ -6,3 +6,16 @@ The EDM mouse event model differs from the model in web browsers.  In EDM mouse 
 
 # Stacking Order
 In both EDM and HTML / SVG the order the element appears in the document from top to bottom determines the stack order.  However, EDM will move an element to the top of the stack each time it redraws an element.  This includes drawing the outline around a Related Display element on hover or each time a PV update results in a new background, border, or other graphical change.  This always draw on top behavior remains an outstanding difference, but is addressed partially for related displays: all invisible related displays are forcibly moved to be the top-most element by setting their z-index manually - resulting in hover outline boxes generally matching what EDM does.
+
+# CALC Expressions
+The ability to execute expressions can be accomplished in JavaScript using the eval statement, but the expression syntax differs between EDM and JavaScript.  To overcome this EDM CALC expressions are transformed via character substitution to JavaScript friendly expressions.  The following substitutions are currently used:  
+
+| EDM | JavaScript |
+|-----|------------|
+| = | == |
+| # | != |
+| and | && |
+| or | \|\| |
+| abs | Math.abs |
+| min | Math.min |
+| max | Math.max |
