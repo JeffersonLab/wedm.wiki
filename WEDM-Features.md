@@ -14,4 +14,3 @@
 1. Executing scripts (Command widget)
 1. Macros (Screen Parameters)
 1. Null PVs
-1. A handful of widgets
