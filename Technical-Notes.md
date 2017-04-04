@@ -1,0 +1,8 @@
+# Fonts
+Fonts are platform dependent.  This creates challenges with providing consistently sized and styled screen text on a screen of absolutely positioned elements.  To overcome this wedm dynamically resizes all fonts on the client web browser at runtime to fit within their bounding box, unless the element has the auto-size EDM attribute.
+
+# Mouse Events
+The EDM mouse event model differs from the model in web browsers.  In EDM mouse events are propagated to all elements in a stack of elements at a given point.  In JavaScript mouse event handling depends on how the element is positioned and only the top most absolutely positioned element receives mouse events; events are only propagated up a direct hierarchy to parent elements (or down to child elements depending on bubble vs capture setting) if their position is static (default / normal document flow).  To overcome this wedm top most element event handlers must search for elements underneath and manually propagate mouse events to these other elements.  EDM screen designers at JLab like to stack buttons on each other so that what appears like clicking one button is actually clicking multiple.  Also, stacking Related Displays with the "invisible" attribute is also common such that clicking on a shape results in a new screen or screen menu.
+
+# Stacking Order
+In both EDM and HTML / SVG the order the element appears in the document from top to bottom determines the stack order.  However, EDM will move an element to the top of the stack each time it redraws an element.  This includes drawing the outline around a Related Display element on hover.
