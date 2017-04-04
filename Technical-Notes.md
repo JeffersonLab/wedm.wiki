@@ -19,3 +19,6 @@ The ability to execute expressions can be accomplished in JavaScript using the e
 | abs | Math.abs |
 | min | Math.min |
 | max | Math.max |
+
+# Color Rules
+Color rules are handled similar to CALC expressions in that character substitution is used to prepare the expression for evaluation using JavaScript eval.  However, the color rule operands are implicit and the format is of a conditional statement.  In order for the rules to be evaluated explicit operands are inserted and the expression is converted to a JavaScript switch statement.
