@@ -33,8 +33,8 @@ The ability to execute expressions can be accomplished in JavaScript using the e
 |-----|------------|
 | = | == |
 | # | != |
-| and | && |
-| or | \|\| |
+| and | & |
+| or | \| |
 | abs | Math.abs |
 | min | Math.min |
 | max | Math.max |
