@@ -1,3 +1,9 @@
+- [Fonts](#fonts)
+- [Mouse Events](#mouse-events)
+- [Stacking Order](#stacking-order)
+- [CALC Expressions](#calc-expressions)
+- [Color Rules](#color-rules)
+
 # Fonts
 Fonts are platform dependent.  This creates challenges with providing properly sized screen text on a screen of absolutely positioned elements.  To overcome this wedm dynamically resizes all fonts on the client web browser at runtime to fit within their bounding box, unless the element has the auto-size EDM attribute.
 
