@@ -59,7 +59,7 @@ During web page initialization when JavaScript objects are created for each WEDM
 
 # Misc
    - EDM has been reverse engineered to create WEDM as no specification document exists.  This means widgets I have not encountered won't work.  There is currently no provision in WEDM for widget versions either.  Also, providing a convenient API for adding widgets to WEDM hasn't been a priority yet so adding a widget requires modifying the source (it would be nice to just drop a few files into place and edit a config file to map the widget).
-   - A border of width 0 is often non-zero in EDM.  This may have to do with the EDM box model, which needs further investigation (border included in widget size or not, etc).
+   - A border specified to have width 0 in the EDL is often rendered non-zero in EDM.  This may have to do with the EDM box model, which needs further investigation (border included in widget size or not, etc).
    - A widget with a color rule and no color PV (or alarm PV) results in the first color of the rule, not the default color in the rule.
    - An EDM Button widget with local variable must be of type enum and assumes exactly two states.  However, a MessageButton can have any type.  Further, the seemingly undocumented LOC enum declaration is of the form: 
 
