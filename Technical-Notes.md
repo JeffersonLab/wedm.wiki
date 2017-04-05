@@ -53,7 +53,7 @@ An EDL file is parsed and the widgets within are translated to either an HTML or
 During web page initialization when JavaScript objects are created for each WEDM widget LOC (Local) variables are handled specially to ensure they aren't sent to the epics2web server requesting EPICS monitoring, but instead are added to a JavaScript collection of known local variables.  Mapping of LOC variables to widgets is handled just like with EPICS PVs so that when a LOC variable is updated (perhaps via button press) then all widgets interested can be notified.  LOC variables are stored with their LOC\\\\ prefix to allow mixing them in the same collections and maps containing EPICS PVs, which always have their EPICS\\\\ prefix stripped off if originally present.
 
 # Macros
-HTTP URL parameters are used for EDM macros (a.k.a. symbols / screen parameters).  Macros are passed in the URL parameters in the same form that they appear in the EDL files: 
+HTTP URL parameters are used for EDM macros (a.k.a. symbols / screen parameters).  Macros are passed in the URL parameters in the same form that they appear in the EDL files (albeit URL encoded): 
 
     $(<name>)
 
