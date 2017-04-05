@@ -53,11 +53,11 @@ An EDL file is parsed and the widgets within are translated to either an HTML or
 During web page initialization when JavaScript objects are created for each WEDM widget LOC (Local) variables are handled specially to ensure they aren't sent to the epics2web server requesting EPICS monitoring, but instead are added to a JavaScript collection of known local variables.  Mapping of LOC variables to widgets is handled just like with EPICS PVs so that when a LOC variable is updated (perhaps via button press) then all widgets interested can be notified.  LOC variables are stored with their LOC\\\\ prefix to allow mixing them in the same collections and maps containing EPICS PVs, which always have their EPICS\\\\ prefix stripped off if originally present.
 
 # Macros
-HTTP URL parameters are used for EDM macros (a.k.a. symbols / screen parameters).  Macros keys are passed in the URL parameters in the same form that they appear in the EDL files (albeit URL encoded): 
+HTTP URL parameters are used for EDM macros (a.k.a. symbols / screen parameters).  Macros are passed in the URL in the form: 
 
     $(<key>)=<value>
 
-This ensures that there are no namespace collisions with other URL parameters; for example the already used parameter name "edl" could not be used as a macro name otherwise.  It also means the search and replace is ready to go without further manipulation.  The server does the search and replace just before sending the HTML response to the client browser.
+This ensures that there are no namespace collisions with other URL parameters; for example the already used parameter name "edl" could not be used as a macro name otherwise.  It also means the search and replace is ready to go without further manipulation since a dollar sign then the name surrounded in parentheses is the form the keys are stored in EDL.  The server does the search and replace just before sending the HTML response to the client browser.  The URL parameters are encoded so the dollar sign becomes %24.
 
 # Future Performance Considerations
    - Embedded: The embedded widget has the ability to act like a deck of cards where there are many screens, but only the top one is visible.  Currently all embedded screens in a set are parsed and rendered and then hidden behind the top one when the parent screen is requested.  Also, all PV monitoring is enabled on all screens.  There could be a benefit if the embedded screens were obtained lazily (on-demand) instead of all up front.  It might also be beneficial if the hidden embedded screens are not monitoring EPICS and instead monitor only when they become visible.
