@@ -14,6 +14,7 @@
     - [Button](#button)
     - [Text Control](#text-control)
     - [Choice Button](#choice-button)
+    - [Motif Slider](#motif-slider)
     - [Related Display](#related-display)
 
 # Graphics
@@ -58,6 +59,9 @@
 
 ## Choice Button
 ![Choice Button](https://github.com/JeffersonLab/wedm/blob/master/doc/img/ChoiceButton.png?raw=true "Choice Button")
+
+## Motif Slider
+![Motif Slider](https://github.com/JeffersonLab/wedm/blob/master/doc/img/MotifSlider.png?raw=true "Motif Slider")
 
 ## Related Display
 ![Related Display](https://github.com/JeffersonLab/wedm/blob/master/doc/img/RelatedDisplay.png?raw=true "Related Display")
