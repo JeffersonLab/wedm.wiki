@@ -65,9 +65,12 @@ This ensures that there are no namespace collisions with other URL parameters; f
 WEDM follows the client-server architecture of the web and each widget has both a server and client side representation.  WEDM is designed to be extensible and there is a widget interface on both sides.  The steps to add a new widget:
 
 1. Create a Java Class that implements the Java WEDMWidget interface
-1. Update the wedm.properties configuration file to map your new Java Class to the EDM object name
 1. Create a JavaScript object that extends the JavaScript WEDMWidget object.
+
+In order to include your new files you'll need to:
+1. Include your Java class file in the classpath (drop it in the lib directory)
 1. Drop your new JavaScript file into the resources/widget directory (and optionally drop a CSS file too)
+1. Update the wedm.properties configuration file to map your new Java Class to the EDM object name (links to JavaScript and CSS files are also determined by the keys in this file)
 
 You don't need to recompile the existing code, but you do need to repackage the application with your new code since Java web applications are distributed as a single WAR file.  See [Build and Package](#build-and-package).
 
@@ -83,6 +86,13 @@ The application parsing stage generates key-value traits for each widget and pas
 A widget abstract class named CoreWidget implements this interface and in practice it will likely be more useful to extend this class than implement the interface because the CoreWidget parses many of the common attributes such as x and y location on the screen and height and width dimensions.
 
 ## Client Side
+The WEDMWidget JavaScript object has a function for each type of PV update notification and each widget can override the functions they are interested in.  The PV update notification functions are:
+
+   controlUpdate
+   visibilityUpdate
+   alarmUpdate
+   indicatorUpdate
+   metadataUpdate
 
 # Build and Package
 An Ant build file is provided and the target "war" will compile and package the application for deployment in a Java application server.   However, during development it is often useful to take advantage of the compile-on-save and automatic re-deployment of the application provided by an IDE such as Netbeans or Eclipse.   The project follows the standard project organization and can be easily imported so that an IDE build file / process can be utilized.  The standard build and packaging provided by an IDE will result in code that has non-optimal performance, but which can be easily debugged.  The package target provided by the WEDM Ant build file is optimized for production deployments by consolidating the many widget JavaScript files and Stylesheets to a single file for scripts and a single file for styles.  These files are then further optimized by minifying them.
