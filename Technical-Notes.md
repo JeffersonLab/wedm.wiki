@@ -10,6 +10,7 @@
 - [LOC Variables](#loc-variables)
 - [Macros](#macros)
 - [Extensibility](#extensibility)
+- [Build and Package](#build-and-package)
 - [Future Performance Considerations](#future-performance-considerations)
 - [Misc](#misc)
 
@@ -63,10 +64,10 @@ This ensures that there are no namespace collisions with other URL parameters; f
 # Extensibility
 WEDM follows the client-server architecture of the web and each widget has both a server and client side representation.  WEDM is designed to be extensible and there is a widget interface on both sides.  The steps to add a new widget:
 
-    1. Create a Java Class that implements the Java WEDMWidget interface
-    1. Update the wedm.properties configuration file to map your new Java Class to the EDM object name
-    1. Create a JavaScript object that extends the JavaScript WEDMWidget object.
-    1. Drop your new JavaScript file into the resources/widget directory (and optionally drop a CSS file too)
+1. Create a Java Class that implements the Java WEDMWidget interface
+1. Update the wedm.properties configuration file to map your new Java Class to the EDM object name
+1. Create a JavaScript object that extends the JavaScript WEDMWidget object.
+1. Drop your new JavaScript file into the resources/widget directory (and optionally drop a CSS file too)
 
 You don't need to recompile the existing code, but you do need to repackage the application with your new code since Java web applications are distributed as a single WAR file.  See [Build and Package](#build-and-package).
 
