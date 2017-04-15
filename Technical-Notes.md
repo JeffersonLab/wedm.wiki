@@ -61,10 +61,17 @@ HTTP URL parameters are used for EDM macros (a.k.a. symbols / screen parameters)
 This ensures that there are no namespace collisions with other URL parameters; for example the already used parameter name "edl" could not be used as a macro name otherwise.  It also means the search and replace is ready to go without further manipulation since a dollar sign then the name surrounded in parentheses is the form the keys are stored in EDL.  The server does the search and replace just before sending the HTML response to the client browser.  The URL parameters are encoded so the dollar sign becomes %24.
 
 # Extensibility
-WEDM follows the client-server architecture of the web and each widget has both a server and client side representation.  WEDM is designed to be extensible and there is a widget interface on both sides.
+WEDM follows the client-server architecture of the web and each widget has both a server and client side representation.  WEDM is designed to be extensible and there is a widget interface on both sides.  The steps to add a new widget:
+
+    1. Create a Java Class that implements the Java WEDMWidget interface
+    1. Update the wedm.properties configuration file to map your new Java Class to the EDM object name
+    1. Create a JavaScript object that extends the JavaScript WEDMWidget object.
+    1. Drop your new JavaScript file into the resources/widget directory (and optionally drop a CSS file too)
+
+You don't need to recompile the existing code, but you do need to repackage the application with your new code since Java web applications are distributed as a single WAR file.  See [Build and Package](#build-and-package).
 
 ## Server Side
-The server application is implemented in Java and runs in a Java Application server such as Tomcat.  A request to generate an EDM screen is serviced in two stages: (1) parsing the file, and (2) rendering the HTML.  During parsing application reads a configuration file that maps EDM objects to Java objects.  Each Java object must implement the WEDMWidget interface, which contains two methods:
+The server application is implemented in Java and runs in a Java Application server such as Tomcat.  A request to generate an EDM screen is serviced in two stages: (1) parsing the file, and (2) rendering the HTML.  During parsing the application reads a configuration file that maps EDM objects to Java objects.  Each Java object must implement the WEDMWidget interface, which contains two methods:
 
 
     public void parseTraits(Map<String, String> traits, ColorPalette palette);
@@ -75,6 +82,8 @@ The application parsing stage generates key-value traits for each widget and pas
 A widget abstract class named CoreWidget implements this interface and in practice it will likely be more useful to extend this class than implement the interface because the CoreWidget parses many of the common attributes such as x and y location on the screen and height and width dimensions.
 
 ## Client Side
+
+# Build and Package
 
 # Future Performance Considerations
    - Embedded: The embedded widget has the ability to act like a deck of cards where there are many screens, but only the top one is visible.  Currently all embedded screens in a set are parsed and rendered and then hidden behind the top one when the parent screen is requested.  Also, all PV monitoring is enabled on all screens.  There could be a benefit if the embedded screens were obtained lazily (on-demand) instead of all up front.  It might also be beneficial if the hidden embedded screens are not monitoring EPICS and instead monitor only when they become visible.
