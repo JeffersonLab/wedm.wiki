@@ -88,11 +88,11 @@ A widget abstract class named CoreWidget implements this interface and in practi
 ## Client Side
 The WEDMWidget JavaScript object has a function for each type of PV update notification and each widget can override the functions they are interested in.  The PV update notification functions are:
 
-   controlUpdate
-   visibilityUpdate
-   alarmUpdate
-   indicatorUpdate
-   metadataUpdate
+    controlUpdate()  
+    visibilityUpdate()  
+    alarmUpdate()  
+    indicatorUpdate()  
+    metadataUpdate()  
 
 # Build and Package
 An Ant build file is provided and the target "war" will compile and package the application for deployment in a Java application server.   However, during development it is often useful to take advantage of the compile-on-save and automatic re-deployment of the application provided by an IDE such as Netbeans or Eclipse.   The project follows the standard project organization and can be easily imported so that an IDE build file / process can be utilized.  The standard build and packaging provided by an IDE will result in code that has non-optimal performance, but which can be easily debugged.  The package target provided by the WEDM Ant build file is optimized for production deployments by consolidating the many widget JavaScript files and Stylesheets to a single file for scripts and a single file for styles.  These files are then further optimized by minifying them.
