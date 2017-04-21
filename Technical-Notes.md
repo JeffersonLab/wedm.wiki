@@ -104,7 +104,7 @@ Updates are subdivided into types based on PV usage.   Each widget can define a 
     handleIndicatorUpdate()  
     handleLimitUpdate()
 
-In order for a new PvObserver extensions to inherit the prototypes from parent objects they must be defined after the parent objects are defined.  The base object PvObserver will always be defined before any extensions due to script include ordering, but extensions that extend other extensions have no guarantee or script include order.  This ordering requirement is handled by wrapping all extension definitions in a function and registering it with the wedm core, which will invoke it in the proper order based on specified dependency (of which there can only be one - multiple inheritance is not allowed).  The method to register an observer init function is:
+In order for a new PvObserver extensions to inherit the prototypes from parent objects they must be defined after the parent objects are defined.  The base object PvObserver will always be defined before any extensions due to script include ordering, but extensions that extend other extensions have no guarantee of script include order.  This ordering requirement is handled by wrapping all extension definitions in a function and registering it with the wedm core, which will invoke it in the proper order based on specified dependency (of which there can only be one - multiple inheritance is not allowed).  The method to register an observer init function is:
 
     jlab.wedm.initPvObserver(observer, dependency);
 
