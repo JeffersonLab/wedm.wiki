@@ -49,7 +49,7 @@ Colors in EDM are specified as an index into a color palette stored in a color f
 Color rules are handled similar to CALC expressions in that character substitution is used to prepare the expression for evaluation using JavaScript eval.  However, the color rule operands are implicit and the format is of a conditional statement.  In order for the rules to be evaluated explicit operands are inserted and the expression is converted to a JavaScript switch statement.
 
 # Widgets
-An EDL file is parsed and the widgets within are translated to either an HTML or SVG representation.  This initial translation is done by creating a Java objects representation of each widget.  Many widgets share similar attributes and rendering rules so a class hierarchy exists (inheritance).  The only job of the Java objects is to generate HTML / SVG that contains all of the information needed by the client.  After the web page completes loading all HTML / SVG widgets in the document a JavaScript object representation is created for each one.  The JavaScript objects are responsible for handling PV updates such as visibility, alarm state, etc.  Inheritance is used to share common functionality with JavaScript objects as well.  Each JavaScript object is mapped to any PVs that the widget is concerned with.  This way when an update for a PV is received the map can be consulted to see which widgets are interested in the update and notified.
+An EDL file is parsed and the widgets within are translated to either an HTML or SVG representation.  This initial translation is done by creating a Java objects representation of each widget.  Many widgets share similar attributes and rendering rules so a class hierarchy exists (using inheritance).  The job of the Java widget objects are to (1) parse the set of traits from the EDL file and (2) generate HTML / SVG that contains all of the information needed by the client for the widget.  After the web page completes loading all HTML / SVG widgets in the document a JavaScript object representation is JavaScript created for only the ones which require PV Monitoring.  The objects are responsible for handling PV updates such as visibility, alarm state, etc.  Inheritance is used to share common functionality with JavaScript objects as well.  Each JavaScript object is mapped to any PVs that the widget is concerned with.  This way when an update for a PV is received the map can be consulted to see which widgets are interested in the update and notified.
 
 # LOC Variables
 During web page initialization when JavaScript objects are created for each WEDM widget LOC (Local) variables are handled specially to ensure they aren't sent to the epics2web server requesting EPICS monitoring, but instead are added to a JavaScript collection of known local variables.  Mapping of LOC variables to widgets is handled just like with EPICS PVs so that when a LOC variable is updated (perhaps via button press) then all widgets interested can be notified.  LOC variables are stored with their LOC\\\\ prefix to allow mixing them in the same collections and maps containing EPICS PVs, which always have their EPICS\\\\ prefix stripped off if originally present.
@@ -62,14 +62,16 @@ HTTP URL parameters are used for EDM macros (a.k.a. symbols / screen parameters)
 This ensures that there are no namespace collisions with other URL parameters; for example the already used parameter name "edl" could not be used as a macro name otherwise.  It also means the search and replace is ready to go without further manipulation since a dollar sign then the name surrounded in parentheses is the form the keys are stored in EDL.  The server does the search and replace just before sending the HTML response to the client browser.  The URL parameters are encoded so the dollar sign becomes %24.
 
 # Extensibility
-WEDM follows the client-server architecture of the web and each widget has both a server and client side representation.  WEDM is designed to be extensible and there is a widget interface on both sides.  The steps to add a new widget:
+WEDM follows the client-server architecture of the web and each widget has both a server and client side representation.  WEDM is designed to be extensible and there is a widget interface on both sides.  The high level steps to add a new widget:
 
 1. Create a Java Class that implements the Java WEDMWidget interface
-1. Create a JavaScript object that extends the JavaScript WEDMWidget object.
+1. Create a JavaScript object that extends the JavaScript PvObserver object* 
 
-In order to include your new files you'll need to:
+*only if your widget needs to monitor PVs, otherwise skip.
+
+In order to include your new widget objects (each in a new file) you'll need to:
 1. Include your Java class file in the classpath (drop it in the lib directory)
-1. Drop your new JavaScript file into the resources/widget directory (and optionally drop a CSS file too)
+1. Drop your new JavaScript file into the resources/widget/_edmClassName_ directory (and drop a CSS file too with any styles)
 1. Update the wedm.properties configuration file to map your new Java Class to the EDM object name (links to JavaScript and CSS files are also determined by the keys in this file)
 
 You don't need to recompile the existing code, but you do need to repackage the application with your new code since Java web applications are distributed as a single WAR file.  See [Build and Package](#build-and-package).
