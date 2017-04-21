@@ -108,6 +108,12 @@ In order for a new PvObserver extensions to inherit the prototypes from parent o
 
     jlab.wedm.initPvObserver(observer, dependency);
 
+There is a "PvObserver.refresh()" function that can be overridden.  This function is called each time a hidden widget becomes visible again.  This can happen to a widget if it is embedded in a PictureInPicture widget, which may only show one screen out of many at a time.  This refresh method allows widgets which require positioning based on dimensions to operate properly as elements with "display: none" have no size.  The MotifSlider is an example - without this the slider knob is not positioned correctly upon becoming visible again.
+
+Resizing text only works on widgets that are visible.  Therefore by convention every widget must be visible initially.  After the text resize function executes all post-resize initialization code can be executing which can then hide widgets.  The callbacks can be pushed into the array:
+
+    jlab.wedm.initFuncs
+
 # Build and Package
 An Ant build file is provided and the target "war" will compile and package the application for deployment in a Java application server.   However, during development it is often useful to take advantage of the compile-on-save and automatic re-deployment of the application provided by an IDE such as Netbeans or Eclipse.   The project follows the standard project organization and can be easily imported so that an IDE build file / process can be utilized.  The standard build and packaging provided by an IDE will result in code that has non-optimal performance, but which can be easily debugged.  The package target provided by the WEDM Ant build file is optimized for production deployments by consolidating the many widget JavaScript files and Stylesheets to a single file for scripts and a single file for styles.  These files are then further optimized by minifying them.
 
