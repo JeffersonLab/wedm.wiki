@@ -110,7 +110,7 @@ In order for a new PvObserver extensions to inherit the prototypes from parent o
 
 There is a "PvObserver.refresh()" function that can be overridden.  This function is called each time a hidden widget becomes visible again.  This can happen to a widget if it is embedded in a PictureInPicture widget, which may only show one screen out of many at a time.  This refresh method allows widgets which require positioning based on dimensions to operate properly as elements with "display: none" have no size.  The MotifSlider is an example - without this the slider knob is not positioned correctly upon becoming visible again.
 
-Resizing text only works on widgets that are visible.  Therefore by convention every widget must be visible initially.  After the text resize function executes all post-resize initialization code can be executing which can then hide widgets.  The callbacks can be pushed into the array:
+Resizing text only works on widgets that are visible.  Therefore by convention every widget must be visible initially.  After the text resize function executes all post-resize initialization code can be executed.  This post resize init code can hide widgets.  The callback functions for post resize init can be pushed into the array:
 
     jlab.wedm.initFuncs
 
