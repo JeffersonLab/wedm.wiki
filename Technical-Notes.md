@@ -104,6 +104,10 @@ Updates are subdivided into types based on PV usage.   Each widget can define a 
     handleIndicatorUpdate()  
     handleLimitUpdate()
 
+In order for a new PvObserver extensions to inherit the prototypes from parent objects they must be defined after the parent objects are defined.  This ordering requirement is handled by wrapping all extension definitions in a function and asking the wedm core to invoke it in the proper order.  The method to register an observer init function is:
+
+    jlab.wedm.initPvObserver(observer, dependency);
+
 # Build and Package
 An Ant build file is provided and the target "war" will compile and package the application for deployment in a Java application server.   However, during development it is often useful to take advantage of the compile-on-save and automatic re-deployment of the application provided by an IDE such as Netbeans or Eclipse.   The project follows the standard project organization and can be easily imported so that an IDE build file / process can be utilized.  The standard build and packaging provided by an IDE will result in code that has non-optimal performance, but which can be easily debugged.  The package target provided by the WEDM Ant build file is optimized for production deployments by consolidating the many widget JavaScript files and Stylesheets to a single file for scripts and a single file for styles.  These files are then further optimized by minifying them.
 
