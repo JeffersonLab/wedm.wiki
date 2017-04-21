@@ -90,7 +90,7 @@ After everything is parsed and Java widget objects are created the rendering sta
 A widget abstract class named CoreWidget implements this interface and in practice it will likely be more useful to extend this class than implement the interface because the CoreWidget parses many of the common attributes such as x and y location on the screen and height and width dimensions.
 
 ## Client Side
-The PvObserver JavaScript object has a function for updates and for metadata info:
+Since there are no classes in JavaScript inheritance is done via prototypes and instances of objects using "new" automatically share the prototype functions.   In order to handle PV monitoring a base object named PvObserver exists.  The base PvObserver object has a function for updates and for metadata info:
 
     handleUpdate();
     handleInfo();
