@@ -9,6 +9,7 @@
 - [Widgets](#widgets)
 - [LOC Variables](#loc-variables)
 - [Macros](#macros)
+- [Screen Cache](#screen-cache)
 - [Extensibility](#extensibility)
 - [Build and Package](#build-and-package)
 - [Future Performance Considerations](#future-performance-considerations)
