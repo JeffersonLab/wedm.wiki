@@ -18,5 +18,5 @@ The work around is to ensure that elements in the DOM that should allow click ev
 
 3. Constant connecting and disconnecting is not timely
 
-This is a problem with mobile in general in that there is a lot of connecting and disconnecting going on.  However, there seems to be a large delay cleaning up old connection which prevents a new connection to be created.  More investigation needed, but it seems you sometimes find yourself reloading the page to try to get the websocket to connect.
+This is a problem with mobile in general in that there is a lot of connecting and disconnecting going on.  However, there seems to be a large delay cleaning up old connection which prevents a new connection from being created.  More investigation needed, but it seems you sometimes find yourself reloading the page to try to get the websocket to connect.
 
