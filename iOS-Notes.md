@@ -16,4 +16,7 @@ Note that this isn't a problem with Android or other touch environments.
 
 The work around is to ensure that elements in the DOM that should allow click events have css rule "cursor: pointer" applied.  This is odd since a style dictates behavior and on a mobile touch device there isn't even a cursor visible.  We are attempting to mimic EDM, which never shows a pointer (hand) cursor so on devices in which a cursor does appear we would prefer that the cursor is the default.  Therefore the css rule should be applied exclusively to touch-only devices, which turns out to be tricky to detect.
 
+3. Constant connecting and disconnecting are not timely
+
+This is a problem with mobile in general in that there are a lot of connecting and disconnecting going on.  However, there seems to be a large delay cleaning up old connection which prevents a new connection to be created.  More investigation needed, but it seems you sometimes find yourself reloading the page to try to get the websocket to connect.
 
