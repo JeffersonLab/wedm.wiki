@@ -1,10 +1,12 @@
 A few challenges arise when attempting to put control system screens on an iPhone (iOS):
 
-1. iOS WebKit (Safari) does not support HTTP Basic over WebSockets
+1. iOS WebKit (Safari) does not support HTTP Basic Authentication over WebSockets
 
 Bug Tracker: https://bugs.webkit.org/show_bug.cgi?id=80362
 
-The work around is to use a session to store an authentication token instead of relying on the HTTP Authorization header.  This is a pain in the neck if you just want to use simple HTTP Basic auth in the first place.
+We want a simple login requirement to ensure only lab staff are viewing the control system screens.
+
+The work around is to use a session to store an authentication token instead of relying on the HTTP Authorization header.  This is a pain in the neck if you just want to use simple HTTP Basic auth in the first place (form authentication with a session becomes more complicated).
 
 2. iOS WebKit (Safari) does not always trigger click events on touch (but Android does).
 
