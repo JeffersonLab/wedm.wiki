@@ -1,0 +1,15 @@
+A few challenges arise when attempting to put control system screens on an iPhone (iOS):
+
+1. iOS WebKit (Safari) does not support HTTP Basic over WebSockets
+
+Bug Tracker: https://bugs.webkit.org/show_bug.cgi?id=80362
+
+The work around is to use a session to store an authentication token instead of relying on the HTTP Authorization header.  This is a pain in the neck if you just want to use simple HTTP Basic auth in the first place.
+
+2. iOS WebKit (Safari) does not always trigger click events on touch (but Android does).
+
+Bug Tracker: https://bugs.webkit.org/show_bug.cgi?id=153887
+
+The work around is to ensure that elements in the DOM that should allow click events have css rule "cursor: pointer" applied.  This is odd since a style dictates behavior and on a mobile touch device there isn't even a cursor visible.  We are attempting to mimic EDM, which never shows a pointer (hand) cursor so on devices in which a cursor does appear we would prefer that the cursor is the default.  Therefore the css rule should be applied only to touch-only devices, which turns out to be tricky to detect.
+
+
