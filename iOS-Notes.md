@@ -6,7 +6,7 @@ Bug Tracker: https://bugs.webkit.org/show_bug.cgi?id=80362
 
 We want a simple login requirement to ensure only lab staff are viewing the control system screens.
 
-The work around is to use a session to store an authentication token instead of relying on the HTTP Authorization header.  This is a pain in the neck if you just want to use simple HTTP Basic auth in the first place (form authentication with a session becomes more complicated - and leads to other bugs like these two with sessions and the Apache web server: https://bz.apache.org/bugzilla/show_bug.cgi?id=56098 and https://bz.apache.org/bugzilla/show_bug.cgi?id=61161).
+The work around is to use a session to store an authentication token instead of relying on the HTTP Authorization header.  This is a pain in the neck if you just want to use simple HTTP Basic auth in the first place (form authentication with a session becomes more complicated - and leads to other bugs like these: https://bz.apache.org/bugzilla/show_bug.cgi?id=56098, https://bz.apache.org/bugzilla/show_bug.cgi?id=61161, and https://bz.apache.org/bugzilla/show_bug.cgi?id=54280).
 
 2. iOS WebKit (Safari) does not always trigger click events on touch
 
