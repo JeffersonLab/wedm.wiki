@@ -1,7 +1,7 @@
 
 # Missing Objects
 * X-Y Graph
-* Analog Needle Meter
+* Analog Needle Meter (Gauge)
 * Slider (Motif Slider IS supported)
 * Indicator
 * Table
