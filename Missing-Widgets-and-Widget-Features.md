@@ -16,5 +16,5 @@
 # Missing Widget Features
 ## Bar Monitor
 * Drawing of the scale not implemented
-## Slider
+## Motif Slider
 * Labels not implemented (Limits, current value, saved value)
