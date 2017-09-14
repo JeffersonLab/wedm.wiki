@@ -1,5 +1,5 @@
 
-# Missing Widgets
+# Missing Objects
 * X-Y Graph
 * Analog Needle Meter
 * Slider (Motif Slider IS supported)
@@ -13,7 +13,7 @@
 * Menu Mux
 * Multi-Purpose Strobe
 
-# Missing Widget Features
+# Missing Object Features
 ## Bar Monitor
 * Drawing of the scale not implemented
 ## Motif Slider
