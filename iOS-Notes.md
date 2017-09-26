@@ -26,6 +26,7 @@ https://bugs.webkit.org/show_bug.cgi?id=141832
 https://www.eventbrite.com/engineering/mobile-safari-why/      
 https://stackoverflow.com/questions/24889100/ios-8-removed-minimal-ui-viewport-property-are-there-other-soft-fullscreen    
 https://github.com/hashchange/jquery.documentsize#what-does-it-do-that-jquery-doesnt    
+https://github.com/alvarotrigo/fullPage.js/issues/2414    
 
 ## 4. Constant connecting and disconnecting is not timely
 
