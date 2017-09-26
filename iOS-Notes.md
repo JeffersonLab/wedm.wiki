@@ -19,7 +19,7 @@ Note that this isn't a problem with Android or other touch environments.
 
 The work around is to ensure that elements in the DOM that should allow click events have css rule "cursor: pointer" applied.  This is odd since a style dictates behavior and on a mobile touch device there isn't even a cursor visible.  We are attempting to mimic EDM, which never shows a pointer (hand) cursor so on devices in which a cursor does appear we would prefer that the cursor is the default.  Detecting iOS is not straight forward as the User Agent header is notoriously spoofed (IE 11 claims to be an iPhone).  A generally better approach is to detect features, such as touch events.   However, there is not a good way to detect whether the device supports mouse events too, and it is possible to have a PC that supports both touch and mouse.   Pick your poison.  Currently WEDM simply detects whether the device supports touch and if so adds the cursor rule.  If not iOS, but Android or some other touch device the rule should do no harm as generally touch devices don't show cursors.   If on a PC with both touch and mouse support then I guess you'll see a pointer cursor.  Oh well.
 
-## 3. Safari in iOS navigation bars dynamically show and hide in challenging ways   
+## 3. Safari in iOS navigation bars dynamically show and hide in challenging ways + scroll changes viewport  
 https://bugs.webkit.org/show_bug.cgi?id=141832
 
 ## 4. Constant connecting and disconnecting is not timely
