@@ -21,9 +21,11 @@ The work around is to ensure that elements in the DOM that should allow click ev
 
 ## 3. Safari in iOS navigation bars dynamically show and hide in challenging ways + scroll changes viewport + reported viewport height incorrect 
 If you want to have a full screen app without scrolling on iOS Safari good luck.
+     
 https://bugs.webkit.org/show_bug.cgi?id=141832    
 https://www.eventbrite.com/engineering/mobile-safari-why/      
 https://stackoverflow.com/questions/24889100/ios-8-removed-minimal-ui-viewport-property-are-there-other-soft-fullscreen    
+https://github.com/hashchange/jquery.documentsize#what-does-it-do-that-jquery-doesnt    
 
 ## 4. Constant connecting and disconnecting is not timely
 
