@@ -1,7 +1,7 @@
 - [Graphics](#graphics)
     - [Line / Path](#line--path)
     - [Rectangle](#rectangle)
-    - [Circle](#circle--ellipse)
+    - [Circle / Ellipse](#circle--ellipse)
     - [Arc](#arc)
     - [Text](#text)
     - [Image](#image)
